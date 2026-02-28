@@ -1,0 +1,20 @@
+services:
+  gateway:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./gateway.yaml:/app/gateway.yaml:ro
+      - gateway-data:/app/data
+    environment:
+      - MCPGW_DATABASE__URL=sqlite+aiosqlite:///data/gateway.db
+      - GATEWAY_ADMIN_KEY=${GATEWAY_ADMIN_KEY:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8080/health').raise_for_status()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  gateway-data:

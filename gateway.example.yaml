@@ -1,0 +1,35 @@
+# MCP Gateway — Example Configuration
+#
+# Copy this file to gateway.yaml and customize for your environment.
+# Values with ${VAR_NAME} are resolved from environment variables.
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  log_level: "info"
+
+auth:
+  enabled: true
+  admin_key: "${GATEWAY_ADMIN_KEY}"   # Set via env var, or remove for open admin API
+
+database:
+  url: "sqlite+aiosqlite:///gateway.db"
+
+rate_limit:
+  enabled: true
+  default_rpm: 60                      # Default requests per minute per consumer
+  backend: "memory"                    # "memory" or "redis"
+  # redis_url: "redis://localhost:6379/0"
+
+# Pre-configured upstream MCP servers (optional).
+# You can also register upstreams dynamically via the Admin API.
+upstreams: []
+  # - name: "weather"
+  #   transport: "http"
+  #   url: "http://localhost:3001/mcp"
+  #   namespace: "weather"
+  #
+  # - name: "database"
+  #   transport: "stdio"
+  #   command: ["python", "-m", "db_mcp_server"]
+  #   namespace: "db"
